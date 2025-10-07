@@ -10,12 +10,12 @@ class Todoserializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         task = validated_data['task']
-        is_completed = validated_data['is_completed']
+        # is_completed = validated_data['is_completed']
         user = self.context['request'].user
 
         todo =Todo.objects.create(
             task = task,
-            is_completed=is_completed,
+            # is_completed=is_completed,
             user = user
         )
 
